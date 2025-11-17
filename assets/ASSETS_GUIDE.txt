@@ -1,0 +1,111 @@
+<!-- ANIME LOVE WEBSITE - ASSETS GUIDE -->
+<!-- 
+  This file documents the current assets and structure for the website.
+  You can add more files to the /assets folder in the future.
+-->
+
+# 📁 Assets Folder Guide
+
+## Current Media Hosted Externally
+
+### Anime Images (3)
+- Pinterest Image 1: Cute anime couple
+- Pinterest Image 2: Sweet anime romance
+- YouTube Thumbnail: Anime love scene
+
+### Anime GIFs (3)
+- Tenor GIF 1: Anime love hearts
+- Pinterest GIF 2: Cute couple animation
+- Tenor GIF 3: Love anime moment
+
+### Heart Stickers (3)
+- Tenor Heart 1: Pink heart floating
+- Tenor Hearts 2: Multiple pink hearts
+- Tenor Heart 3: Aesthetic heart
+
+## How to Add Local Assets
+
+### 1. Add Images/GIFs to /assets folder:
+```
+/assets
+  /images
+    anime-couple-1.jpg
+    anime-couple-2.jpg
+    love-gifs.gif
+  /hearts
+    pink-heart.gif
+    heart-burst.gif
+```
+
+### 2. Update HTML references:
+Replace:
+```html
+<img src="https://i.pinimg.com/..." />
+```
+
+With:
+```html
+<img src="../assets/images/anime-couple-1.jpg" />
+```
+
+## Recommended Asset Sizes
+
+### Images
+- Large Hero Images: 1200px width or larger
+- Gallery Images: 400-600px width
+- GIF Animations: 300-500px width
+
+### File Formats
+- Static Images: JPG (90% quality), PNG (if transparency needed)
+- Animations: GIF, WebP, MP4 (for better performance)
+
+## Adding New GIFs
+
+1. Create `/assets/gifs` folder
+2. Place GIF files there
+3. Update HTML to point to local files
+4. Test on different browsers (some don't support all formats)
+
+## Performance Tips
+
+- Compress images before adding: use TinyPNG or ImageMagick
+- Use WebP format for modern browsers, fallback to PNG/JPG
+- Keep GIFs under 5MB for smooth performance
+- Cache images in browser for faster load times
+
+## CDN vs Local
+
+**Current Setup (External CDN):**
+✅ No storage needed
+✅ Fast delivery globally
+❌ Depends on external servers
+❌ Could break if links change
+
+**With Local Assets:**
+✅ Complete control
+✅ Works offline
+✅ Faster for many images
+❌ Larger file size
+
+## Future Enhancements
+
+Consider adding:
+- [ ] Custom heart sticker designs
+- [ ] More anime couple images
+- [ ] Background pattern images
+- [ ] Custom GIF animations
+- [ ] Favicon for browser tab
+- [ ] Social media sharing images
+
+## Attribution
+
+All external images/GIFs are sourced from:
+- Pinterest: Creative Commons & Fair Use
+- Tenor: Free to use GIFs
+- YouTube: Thumbnails for reference
+
+Please ensure you have rights to any images you add!
+
+---
+
+**Keep this guide updated as you add more assets!** 📁✨

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share & QR Code Generator</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .share-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .share-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ffeef8, #fff5f5);
+            border-radius: 15px;
+        }
+        
+        .share-section h2 {
+            color: #d946ef;
+            margin-top: 0;
+            font-size: 1.5rem;
+        }
+        
+        .url-input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        
+        .url-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #f0abfc;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #d946ef, #f0abfc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+        
+        #qrCanvas {
+            margin: 1rem auto;
+            display: block;
+            border: 3px solid #d946ef;
+            border-radius: 15px;
+            padding: 1rem;
+            background: white;
+        }
+        
+        .info-box {
+            padding: 1rem;
+            background: rgba(217, 70, 239, 0.1);
+            border-left: 4px solid #d946ef;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        
+        .share-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        
+        .social-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+            transition: transform 0.2s;
+        }
+        
+        .social-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .whatsapp { background: #25D366; }
+        .telegram { background: #0088cc; }
+        .facebook { background: #1877f2; }
+        .twitter { background: #1DA1F2; }
+        .copy-btn { background: #6366f1; }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-msg {
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="share-container">
+        <h1 style="text-align: center; color: #d946ef;">📱 Share This Website</h1>
+        
+        <div class="share-section">
+            <h2>🔗 Current URL</h2>
+            <div class="info-box">
+                <strong>Website URL:</strong>
+                <div id="currentUrl" style="word-break: break-all; margin-top: 0.5rem;"></div>
+            </div>
+            <button class="btn" onclick="copyCurrentUrl()">📋 Copy URL</button>
+            <div id="copySuccess" class="success-msg hidden">✓ Copied to clipboard!</div>
+        </div>
+        
+        <div class="share-section">
+            <h2>📲 Generate QR Code</h2>
+            <p>Enter your website URL to generate a QR code:</p>
+            <div class="url-input-group">
+                <input type="text" id="urlInput" class="url-input" placeholder="Enter URL (e.g., http://192.168.1.100:5000)">
+                <button class="btn" onclick="generateQR()">Generate QR</button>
+            </div>
+            <div id="qrResult" class="hidden">
+                <canvas id="qrCanvas"></canvas>
+                <div style="text-align: center; margin-top: 1rem;">
+                    <button class="btn btn-secondary" onclick="downloadQR()">💾 Download QR Code</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <h2>🚀 Quick Deploy Options</h2>
+            <p>Deploy your website to get a permanent public URL:</p>
+            <div class="info-box">
+                <p><strong>Netlify (Recommended):</strong></p>
+                <code>npm install -g netlify-cli && netlify deploy</code>
+                
+                <p style="margin-top: 1rem;"><strong>Vercel:</strong></p>
+                <code>npm install -g vercel && vercel</code>
+                
+                <p style="margin-top: 1rem;"><strong>GitHub Pages:</strong></p>
+                <code>Push to GitHub & enable Pages in Settings</code>
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <h2>💬 Share via Social</h2>
+            <div class="share-buttons">
+                <button class="social-btn whatsapp" onclick="shareWhatsApp()">WhatsApp</button>
+                <button class="social-btn telegram" onclick="shareTelegram()">Telegram</button>
+                <button class="social-btn facebook" onclick="shareFacebook()">Facebook</button>
+                <button class="social-btn twitter" onclick="shareTwitter()">Twitter</button>
+                <button class="social-btn copy-btn" onclick="copyCurrentUrl()">Copy Link</button>
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <h2>🏠 Local Network Sharing</h2>
+            <p>To share with devices on the same WiFi:</p>
+            <ol>
+                <li>Find your local IP: <code>ipconfig | findstr IPv4</code></li>
+                <li>Start server: <code>npx serve -l 5000</code></li>
+                <li>Share URL: <code>http://YOUR-IP:5000</code></li>
+            </ol>
+            <div id="localIpInfo" class="info-box hidden">
+                <strong>Your local access:</strong> <span id="localIp"></span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="../pages/index.html" class="btn btn-secondary">← Back to Home</a>
+        </div>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <script>
+        // Display current URL
+        const currentUrl = window.location.origin + window.location.pathname.replace('/pages/share.html', '');
+        document.getElementById('currentUrl').textContent = currentUrl;
+        document.getElementById('urlInput').value = currentUrl;
+        
+        // Detect if running locally and show IP info
+        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+            const localIpInfo = document.getElementById('localIpInfo');
+            const localIp = document.getElementById('localIp');
+            localIp.textContent = currentUrl;
+            localIpInfo.classList.remove('hidden');
+        }
+        
+        function copyCurrentUrl() {
+            navigator.clipboard.writeText(currentUrl).then(() => {
+                const msg = document.getElementById('copySuccess');
+                msg.classList.remove('hidden');
+                setTimeout(() => msg.classList.add('hidden'), 3000);
+            });
+        }
+        
+        function generateQR() {
+            const url = document.getElementById('urlInput').value.trim();
+            if (!url) {
+                alert('Please enter a URL');
+                return;
+            }
+            
+            const canvas = document.getElementById('qrCanvas');
+            QRCode.toCanvas(canvas, url, {
+                width: 300,
+                margin: 2,
+                color: {
+                    dark: '#d946ef',
+                    light: '#ffffff'
+                }
+            }, function (error) {
+                if (error) {
+                    console.error(error);
+                    alert('Error generating QR code');
+                } else {
+                    document.getElementById('qrResult').classList.remove('hidden');
+                }
+            });
+        }
+        
+        function downloadQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const url = canvas.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'anime-love-website-qr.png';
+            a.click();
+        }
+        
+        function shareWhatsApp() {
+            const text = encodeURIComponent('Check out this amazing website! ' + currentUrl);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+        
+        function shareTelegram() {
+            const text = encodeURIComponent('Check out this amazing website!');
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(currentUrl)}&text=${text}`, '_blank');
+        }
+        
+        function shareFacebook() {
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`, '_blank');
+        }
+        
+        function shareTwitter() {
+            const text = encodeURIComponent('Check out this amazing website!');
+            window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${text}`, '_blank');
+        }
+        
+        // Auto-generate QR on load
+        window.addEventListener('load', () => {
+            generateQR();
+        });
+    </script>
+</body>
+</html>
